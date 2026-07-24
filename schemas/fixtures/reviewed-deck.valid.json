@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "prompt_version": "1.0",
+  "run_id": "fixture-20260724",
+  "approval_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "metadata": {
+    "title": "PPT 제작을 위한 디자인 규격 기반 에이전트",
+    "subtitle": "디자인 규격을 생성 시점에 적용해 자료 품질 편차를 줄이는 파이프라인",
+    "presenter": "정민교",
+    "organization": "이재호, 장소영, 정민교",
+    "date": "2026-07-24",
+    "cover_title_lines": ["PPT 제작을 위한", "디자인 규격 기반 에이전트"],
+    "thanks_title": "감사합니다"
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "storyline_unit_id": "u1",
+      "order": 1,
+      "component": "BulletList",
+      "eyebrow": "Problem",
+      "headline": "규격은 있지만 적용 부담이 품질 편차를 만듭니다",
+      "source_claim_ids": ["c3", "c4", "c7", "c8"],
+      "blocks": [
+        {"label": "상시 제작", "text": "임원보고·고객제안·내부 공유·외부 발표 자료가 상시 제작됩니다.", "detail": null, "source_claim_ids": ["c3"]},
+        {"label": "준수 부담", "text": "자료 제작 규격은 존재하지만 준수 과정이 번거롭습니다.", "detail": null, "source_claim_ids": ["c4"]},
+        {"label": "동시 판단", "text": "마감 압박 속에서 메시지 설계와 시각적 표현을 함께 판단합니다.", "detail": null, "source_claim_ids": ["c7"]},
+        {"label": "참조 근거 부재", "text": "시각적 표현을 위한 훈련이나 즉시 참고할 근거가 없습니다.", "detail": null, "source_claim_ids": ["c8"]}
+      ],
+      "speaker_notes": [
+        {"text": "규격의 존재와 실제 준수 과정의 어려움을 구분해 설명합니다.", "source_claim_ids": ["c4", "c7"]}
+      ]
+    },
+    {
+      "id": "s2",
+      "storyline_unit_id": "u2",
+      "order": 2,
+      "component": "CompareTwoCol",
+      "eyebrow": "KPI",
+      "headline": "개선 지표는 통제 가능 여부로 구분합니다",
+      "source_claim_ids": ["c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38"],
+      "blocks": [],
+      "panels": [
+        {
+          "title": "Input KPI",
+          "items": [
+            {"label": "", "text": "자산화된 우수 자료 및 규칙 수", "detail": null, "source_claim_ids": ["c32"]},
+            {"label": "", "text": "디자인 규칙 코드화율", "detail": null, "source_claim_ids": ["c33"]}
+          ]
+        },
+        {
+          "title": "Output KPI",
+          "items": [
+            {"label": "", "text": "자료 1건당 제작 리드타임", "detail": null, "source_claim_ids": ["c35"]},
+            {"label": "", "text": "리뷰 수정 라운드 수", "detail": null, "source_claim_ids": ["c36"]},
+            {"label": "", "text": "디자인 가이드 준수율", "detail": null, "source_claim_ids": ["c37"]},
+            {"label": "", "text": "연간 재작업 공수", "detail": null, "source_claim_ids": ["c38"]}
+          ]
+        }
+      ],
+      "speaker_notes": [
+        {"text": "Input KPI는 통제할 수 있는 것, Output KPI는 통제할 수 없는 것으로 구분합니다.", "source_claim_ids": ["c30", "c31", "c34"]}
+      ]
+    },
+    {
+      "id": "s3",
+      "storyline_unit_id": "u3",
+      "order": 3,
+      "component": "MatrixTable",
+      "eyebrow": "Principle",
+      "headline": "실패 유형마다 검증 방식이 달라야 합니다",
+      "source_claim_ids": ["c48", "c51", "c52", "c54", "c55", "c57", "c58", "c60"],
+      "blocks": [],
+      "columns": ["실패 유형", "검증 방식"],
+      "rows": [
+        {"cells": ["의미상의 실패", "원문과의 대조"], "source_claim_ids": ["c48", "c51"]},
+        {"cells": ["구조 실패", "목적을 아는 사람의 판단"], "source_claim_ids": ["c52", "c54"]},
+        {"cells": ["규격 실패", "결정론적 코드 검사"], "source_claim_ids": ["c55", "c57"]},
+        {"cells": ["렌더링 실패", "렌더링 후 이미지 검사"], "source_claim_ids": ["c58", "c60"]}
+      ],
+      "speaker_notes": [
+        {"text": "각 실패의 검증 신호가 다르므로 실패 모드별 검사를 분리합니다.", "source_claim_ids": ["c48", "c52", "c55", "c58"]}
+      ]
+    },
+    {
+      "id": "s4",
+      "storyline_unit_id": "u4",
+      "order": 4,
+      "component": "FlowDiagram",
+      "eyebrow": "Architecture",
+      "headline": "모듈은 구조화된 출력으로 연결됩니다",
+      "source_claim_ids": ["c79", "c83", "c87", "c91"],
+      "blocks": [
+        {"label": "문서 파서", "text": "출처가 있는 논점을 구조화", "detail": null, "source_claim_ids": ["c79"]},
+        {"label": "스토리라인", "text": "논점과 목적을 흐름으로 변환", "detail": null, "source_claim_ids": ["c83"]},
+        {"label": "콘텐츠 생성", "text": "승인된 흐름을 필드로 작성", "detail": null, "source_claim_ids": ["c87"]},
+        {"label": "렌더링", "text": "구조화 필드를 HTML로 표현", "detail": null, "source_claim_ids": ["c91"]}
+      ],
+      "edges": [
+        {"from": "n1", "to": "n2", "label": null},
+        {"from": "n2", "to": "n3", "label": null},
+        {"from": "n3", "to": "n4", "label": null}
+      ],
+      "takeaway": {
+        "label": "원칙",
+        "text": "에이전트 간 인터페이스는 자유형 텍스트가 아닌 구조화된 출력이어야 합니다.",
+        "detail": null,
+        "source_claim_ids": ["c73", "c74"]
+      },
+      "speaker_notes": [
+        {"text": "렌더러는 구조화 필드를 표현하는 방식 중 하나입니다.", "source_claim_ids": ["c68"]}
+      ]
+    }
+  ],
+  "review_status": "pass",
+  "review_issues": []
+}

@@ -13,7 +13,8 @@ export function SlideFrame({
   no,
   eyebrow,
   headline,
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: PropsWithChildren<SlideFrameProps>) {
   return (
     <article
@@ -31,6 +32,12 @@ export function SlideFrame({
         </header>
       )}
       {children}
+      {takeaway && (
+        <aside className="slide__takeaway source-item" data-source-ref={takeaway.source_ref}>
+          {takeaway.detail && <strong>{takeaway.detail}</strong>}
+          <span>{takeaway.text}</span>
+        </aside>
+      )}
       {no != null && <span className="slide__number">{String(no).padStart(2, "0")}</span>}
       {speakerNotes?.length ? (
         <aside className="speaker-notes" data-speaker-notes hidden>

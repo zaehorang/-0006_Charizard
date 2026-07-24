@@ -13,7 +13,8 @@ export function MatrixTable({
   headline,
   columns,
   rows,
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: MatrixTableProps) {
   assertTextWidth("MatrixTable", "headline", headline, 80);
   assertCount("MatrixTable", "columns", columns.length, 2, 5);
@@ -31,6 +32,7 @@ export function MatrixTable({
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body">
         <table className="matrix">

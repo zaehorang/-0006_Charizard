@@ -11,5 +11,10 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
+# Generated design-system builds
+design-system/dist/
+design-system/dist-renderer/
+output/runs/
+
 # macOS
 .DS_Store

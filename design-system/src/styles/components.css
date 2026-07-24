@@ -58,6 +58,26 @@ body {
   margin-top: var(--space-block-gap);
 }
 
+.slide__takeaway {
+  position: absolute;
+  right: var(--space-slide-padding);
+  bottom: var(--space-xl);
+  left: var(--space-slide-padding);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--line-medium) solid var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 10%, var(--color-bg-slide));
+  font-size: var(--font-caption);
+  line-height: var(--line-body);
+}
+
+.slide__takeaway strong {
+  flex: 0 0 auto;
+  color: var(--color-brand);
+}
+
 .slide__number {
   position: absolute;
   right: var(--space-slide-padding);

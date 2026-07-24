@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:renderer": "vite build --config vite.renderer.config.ts",
+    "render:deck": "npm run build:renderer && node dist-renderer/render-cli.mjs",
+    "qa:deck": "node scripts/qa-rendered-deck.mjs",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
     "test:overflow": "npm run build && playwright test",

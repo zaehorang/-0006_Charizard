@@ -15,7 +15,8 @@ export function BigNumber({
   value,
   label,
   items = [],
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: BigNumberProps) {
   assertTextWidth("BigNumber", "headline", headline, 80);
   assertTextWidth("BigNumber", "value", value, 14);
@@ -30,6 +31,7 @@ export function BigNumber({
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body big-number">
         <div className="big-number__figure">

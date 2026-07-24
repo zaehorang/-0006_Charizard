@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://charizard.local/schemas/presentation-pipeline.schema.json",
+  "title": "Charizard Presentation Pipeline Contract",
+  "$ref": "#/$defs/ReviewedDeck",
+  "$defs": {
+    "SourceIds": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "PresentationRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "report_text", "audience", "duration_minutes", "delivery_mode", "deck_metadata"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "report_text": {"type": "string", "minLength": 1},
+        "audience": {"type": "string", "minLength": 1},
+        "duration_minutes": {"type": "integer", "minimum": 1},
+        "delivery_mode": {"enum": ["slide", "handout"]},
+        "presentation_purpose": {"type": ["string", "null"]},
+        "deck_metadata": {"$ref": "#/$defs/DeckMetadata"}
+      }
+    },
+    "DeckMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "subtitle", "presenter", "organization", "date", "thanks_title"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "subtitle": {"type": "string"},
+        "presenter": {"type": "string"},
+        "organization": {"type": "string"},
+        "date": {"type": "string"},
+        "cover_title_lines": {
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "thanks_title": {"type": "string", "minLength": 1}
+      }
+    },
+    "PresentationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "document_type", "document_signals", "audience", "duration_minutes", "recommended_body_slides", "source_order_policy"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "document_type": {"enum": ["proposal", "planning", "report", "research", "strategy", "technical"]},
+        "document_signals": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "audience": {"type": "string"},
+        "duration_minutes": {"type": "integer", "minimum": 1},
+        "recommended_body_slides": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": {"type": "integer", "minimum": 1},
+            "maximum": {"type": "integer", "minimum": 1}
+          }
+        },
+        "source_order_policy": {"type": "string"},
+        "extraction_focus": {"type": "array", "items": {"type": "string"}},
+        "story_spine": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "element", "source_text", "source_location", "qualifiers"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+        "kind": {"enum": ["claim", "evidence", "background", "metadata", "schema"]},
+        "element": {"enum": ["context", "problem", "stakeholder", "goal", "constraint", "solution", "impact", "risk", "plan", "cost", "ask", "other"]},
+        "source_text": {"type": "string", "minLength": 1},
+        "source_location": {"type": "string", "minLength": 1},
+        "qualifiers": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "from_claim_id", "to_claim_id", "source_cue"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^r[1-9][0-9]*$"},
+        "type": {"enum": ["causes", "because", "contrasts", "sequence", "example", "conditions"]},
+        "from_claim_id": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+        "to_claim_id": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+        "source_cue": {"type": "string", "minLength": 1}
+      }
+    },
+    "SourceMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "claims", "relations"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "claims": {"type": "array", "items": {"$ref": "#/$defs/Claim"}, "minItems": 1},
+        "relations": {"type": "array", "items": {"$ref": "#/$defs/Relation"}}
+      }
+    },
+    "StorylineUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "role", "headline", "source_claim_ids", "original_order", "proposed_order", "reorder_reason"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^u[1-9][0-9]*$"},
+        "order": {"type": "integer", "minimum": 1},
+        "role": {"type": "string", "minLength": 1},
+        "headline": {"type": "string", "minLength": 1},
+        "source_claim_ids": {"$ref": "#/$defs/SourceIds"},
+        "note_claim_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+          "uniqueItems": true
+        },
+        "original_order": {"type": "integer", "minimum": 1},
+        "proposed_order": {"type": "integer", "minimum": 1},
+        "reorder_reason": {"type": ["string", "null"]}
+      }
+    },
+    "StorylineProposal": {
+      "type": "object",
+      "required": ["schema_version", "proposal_version", "recommended_body_slides", "units", "coverage_claim_ids", "range_exception_reason"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "proposal_version": {"type": "integer", "minimum": 1},
+        "recommended_body_slides": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": {"type": "integer", "minimum": 1},
+            "maximum": {"type": "integer", "minimum": 1}
+          }
+        },
+        "units": {"type": "array", "items": {"$ref": "#/$defs/StorylineUnit"}, "minItems": 1},
+        "coverage_claim_ids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^c[1-9][0-9]*$"},
+          "uniqueItems": true
+        },
+        "range_exception_reason": {"type": ["string", "null"]}
+      }
+    },
+    "ApprovedStoryline": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        {"$ref": "#/$defs/StorylineProposal"},
+        {
+          "type": "object",
+          "required": ["approval"],
+          "properties": {
+            "approval": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["approved", "proposal_sha256", "approved_at"],
+              "properties": {
+                "approved": {"const": true},
+                "proposal_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                "approved_at": {"type": "string", "format": "date-time"}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ContentBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "text", "source_claim_ids"],
+      "properties": {
+        "label": {"type": "string"},
+        "text": {"type": "string", "minLength": 1},
+        "detail": {"type": ["string", "null"]},
+        "source_claim_ids": {"$ref": "#/$defs/SourceIds"}
+      }
+    },
+    "TableRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cells", "source_claim_ids"],
+      "properties": {
+        "cells": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+        "source_claim_ids": {"$ref": "#/$defs/SourceIds"}
+      }
+    },
+    "FlowEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "label": {"type": ["string", "null"]}
+      }
+    },
+    "SpeakerNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "source_claim_ids"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "source_claim_ids": {"$ref": "#/$defs/SourceIds"}
+      }
+    },
+    "SlideBrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "storyline_unit_id", "order", "component", "eyebrow", "headline", "relationship_pattern", "source_claim_ids"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^s[1-9][0-9]*$"},
+        "storyline_unit_id": {"type": "string", "pattern": "^u[1-9][0-9]*$"},
+        "order": {"type": "integer", "minimum": 1},
+        "component": {"enum": ["Statement", "SectionDivider", "BulletList", "ThreeUp", "BigNumber", "CompareTwoCol", "DenseTwoCol", "MatrixTable", "StepFlow", "FlowDiagram"]},
+        "eyebrow": {"type": "string"},
+        "headline": {"type": "string", "minLength": 1},
+        "relationship_pattern": {"enum": ["statement", "section", "list", "comparison", "sequence", "flow", "table", "number"]},
+        "source_claim_ids": {"$ref": "#/$defs/SourceIds"},
+        "split_index": {"type": "integer", "minimum": 1},
+        "split_total": {"type": "integer", "minimum": 1}
+      }
+    },
+    "SlideBriefDeck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "approval_sha256", "slides"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "approval_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "slides": {"type": "array", "items": {"$ref": "#/$defs/SlideBrief"}, "minItems": 1}
+      }
+    },
+    "DeckSlide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "storyline_unit_id", "order", "component", "eyebrow", "headline", "source_claim_ids", "blocks", "speaker_notes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^s[1-9][0-9]*$"},
+        "storyline_unit_id": {"type": "string", "pattern": "^u[1-9][0-9]*$"},
+        "order": {"type": "integer", "minimum": 1},
+        "component": {"enum": ["Statement", "SectionDivider", "BulletList", "ThreeUp", "BigNumber", "CompareTwoCol", "DenseTwoCol", "MatrixTable", "StepFlow", "FlowDiagram"]},
+        "eyebrow": {"type": "string"},
+        "headline": {"type": "string", "minLength": 1},
+        "source_claim_ids": {"$ref": "#/$defs/SourceIds"},
+        "blocks": {"type": "array", "items": {"$ref": "#/$defs/ContentBlock"}},
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "items"],
+            "properties": {
+              "title": {"type": "string"},
+              "items": {"type": "array", "items": {"$ref": "#/$defs/ContentBlock"}}
+            }
+          }
+        },
+        "columns": {"type": "array", "items": {"type": "string"}},
+        "rows": {"type": "array", "items": {"$ref": "#/$defs/TableRow"}},
+        "edges": {"type": "array", "items": {"$ref": "#/$defs/FlowEdge"}},
+        "big_number": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["value", "label"],
+          "properties": {
+            "value": {"type": "string"},
+            "label": {"type": "string"}
+          }
+        },
+        "takeaway": {"anyOf": [{"$ref": "#/$defs/ContentBlock"}, {"type": "null"}]},
+        "speaker_notes": {"type": "array", "items": {"$ref": "#/$defs/SpeakerNote"}}
+      }
+    },
+    "ReviewedDeck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "prompt_version", "run_id", "approval_sha256", "metadata", "slides", "review_status"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "prompt_version": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "approval_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "metadata": {"$ref": "#/$defs/DeckMetadata"},
+        "slides": {"type": "array", "items": {"$ref": "#/$defs/DeckSlide"}, "minItems": 1},
+        "review_status": {"enum": ["pass", "revise", "needs_reapproval"]},
+        "review_issues": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "RenderReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "status", "slide_count", "errors"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "status": {"enum": ["pass", "fail"]},
+        "slide_count": {"type": "integer", "minimum": 0},
+        "errors": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "RunManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "run_id", "status", "model", "prompt_version", "started_at", "artifacts"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "run_id": {"type": "string"},
+        "status": {"enum": ["DRAFT", "PLANNING", "AWAITING_APPROVAL", "APPROVED", "PRODUCING", "CONTENT_VALIDATION", "NEEDS_REAPPROVAL", "RENDERING", "RENDER_VALIDATION", "COMPLETE", "FAILED"]},
+        "model": {"type": "string"},
+        "prompt_version": {"type": "string"},
+        "started_at": {"type": "string", "format": "date-time"},
+        "completed_at": {"type": ["string", "null"], "format": "date-time"},
+        "artifacts": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

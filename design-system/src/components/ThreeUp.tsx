@@ -7,7 +7,7 @@ export interface ThreeUpProps extends BaseSlideProps {
   items: FeatureItem[];
 }
 
-export function ThreeUp({ no, eyebrow, headline, items, speakerNotes }: ThreeUpProps) {
+export function ThreeUp({ no, eyebrow, headline, items, speakerNotes, takeaway }: ThreeUpProps) {
   assertTextWidth("ThreeUp", "headline", headline, 80);
   assertCount("ThreeUp", "items", items.length, 3, 3);
   assertTextList("ThreeUp", "items.title", items.map((item) => item.title), 24);
@@ -20,6 +20,7 @@ export function ThreeUp({ no, eyebrow, headline, items, speakerNotes }: ThreeUpP
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body three-up">
         {items.map((item) => (

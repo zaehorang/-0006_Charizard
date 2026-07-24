@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "prompt_version": "2.0",
+  "run_id": "manual-model-diagnostic-20260724",
+  "approval_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "metadata": {
+    "title": "PPT 제작을 위한 디자인 규격 기반 에이전트",
+    "subtitle": "디자인 규격을 생성 시점에 적용해 자료 품질 편차를 줄이는 멀티 에이전트 파이프라인",
+    "presenter": "정민교",
+    "organization": "이재호, 장소영, 정민교",
+    "date": "2026-07-24",
+    "cover_title_lines": [
+      "PPT 제작을 위한",
+      "디자인 규격 기반 에이전트"
+    ],
+    "thanks_title": "감사합니다"
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "storyline_unit_id": "u1",
+      "order": 1,
+      "component": "Statement",
+      "eyebrow": "문제 현상과 원인",
+      "headline": "자료제작 규격은 존재하나 준수과정이 번거롭고 품질 편차가 크다.",
+      "source_claim_ids": [
+        "c5",
+        "c7"
+      ],
+      "blocks": [
+        {
+          "label": "",
+          "text": "마감 압박 속에서 메시지와 시각 표현을 함께 판단하지만 시각 표현의 훈련과 즉시 참고할 근거가 없다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c7"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": [
+        {
+          "text": "임원보고·고객제안·내부 공유·외부 발표 자료는 전사에서 상시 제작되며, 품질은 제작자 개인 역량에 종속된다.",
+          "source_claim_ids": [
+            "c5"
+          ]
+        },
+        {
+          "text": "임원보고와 고객제안처럼 목적별로 요구되는 구조가 다르지만 이를 반영하기도 어렵다.",
+          "source_claim_ids": [
+            "c7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "storyline_unit_id": "u2",
+      "order": 2,
+      "component": "ThreeUp",
+      "eyebrow": "이해관계자와 비용",
+      "headline": "실무자·관리자·조직 모두 자료 제작 과정의 비용을 겪는다.",
+      "source_claim_ids": [
+        "c10",
+        "c11",
+        "c12"
+      ],
+      "blocks": [
+        {
+          "label": "실무자",
+          "text": "반복 수정과 형식 작업에 시간을 쓴다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c10"
+          ]
+        },
+        {
+          "label": "관리자",
+          "text": "사후 수정과 검수 공수가 누적된다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c11"
+          ]
+        },
+        {
+          "label": "조직",
+          "text": "브랜드 일관성과 경쟁력이 낮아진다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c12"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": [
+        {
+          "text": "실무자는 표현방식 판단 근거가 부족해 반복 수정과 형식 작업을 겪는다.",
+          "source_claim_ids": [
+            "c10"
+          ]
+        },
+        {
+          "text": "관리자는 사후에 발견한 편차를 수정하기 어렵고 검수 공수와 통제 실패가 누적된다.",
+          "source_claim_ids": [
+            "c11"
+          ]
+        },
+        {
+          "text": "조직은 자료 품질이 개인 역량에 종속되고 대외 자료의 브랜드 일관성 저하와 경쟁력 손실을 겪는다.",
+          "source_claim_ids": [
+            "c12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "storyline_unit_id": "u3",
+      "order": 3,
+      "component": "Statement",
+      "eyebrow": "핵심 진단",
+      "headline": "자유도와 통제의 충돌은 생성 시점의 규격 내재화로만 해소된다.",
+      "source_claim_ids": [
+        "c14"
+      ],
+      "blocks": [
+        {
+          "label": "",
+          "text": "사후 지적으로 충돌을 관리하면 실무자와 관리자 모두 시간을 잃는다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c14"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": []
+    },
+    {
+      "id": "s4",
+      "storyline_unit_id": "u4",
+      "order": 4,
+      "component": "CompareTwoCol",
+      "eyebrow": "개선 측정 지표",
+      "headline": "Input KPI와 Output KPI로 개선을 측정한다.",
+      "source_claim_ids": [
+        "c16",
+        "c17"
+      ],
+      "blocks": [],
+      "panels": [
+        {
+          "title": "Input KPI · 통제 가능",
+          "items": [
+            {
+              "label": "자산",
+              "text": "우수 자료와 규칙 수를 본다.",
+              "detail": null,
+              "source_claim_ids": [
+                "c16"
+              ]
+            },
+            {
+              "label": "코드화",
+              "text": "디자인 규칙 코드화율을 본다.",
+              "detail": null,
+              "source_claim_ids": [
+                "c16"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Output KPI · 통제 불가",
+          "items": [
+            {
+              "label": "리드타임",
+              "text": "건당 제작 시간을 본다.",
+              "detail": null,
+              "source_claim_ids": [
+                "c17"
+              ]
+            },
+            {
+              "label": "수정",
+              "text": "리뷰 수정 라운드를 본다.",
+              "detail": null,
+              "source_claim_ids": [
+                "c17"
+              ]
+            },
+            {
+              "label": "준수",
+              "text": "가이드 준수율을 본다.",
+              "detail": null,
+              "source_claim_ids": [
+                "c17"
+              ]
+            },
+            {
+              "label": "재작업",
+              "text": "연간 재작업 공수를 본다.",
+              "detail": null,
+              "source_claim_ids": [
+                "c17"
+              ]
+            }
+          ]
+        }
+      ],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": [
+        {
+          "text": "Input KPI는 통제할 수 있는 지표이고 Output KPI는 통제할 수 없는 지표로 제시된다.",
+          "source_claim_ids": [
+            "c16",
+            "c17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "storyline_unit_id": "u5",
+      "order": 5,
+      "component": "Statement",
+      "eyebrow": "멀티 에이전트 필요성",
+      "headline": "검증 신호가 달라 단일 에이전트로 모든 실패를 해결할 수 없다.",
+      "source_claim_ids": [
+        "c20"
+      ],
+      "blocks": [
+        {
+          "label": "",
+          "text": "모듈은 역할이 아니라 검증 가능성을 기준으로 분할한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c20"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": [
+        {
+          "text": "검증 역시 단일 모듈이 아니라 네 가지 실패 모드별 검사로 분리한다.",
+          "source_claim_ids": [
+            "c20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "storyline_unit_id": "u6",
+      "order": 6,
+      "component": "MatrixTable",
+      "eyebrow": "실패 모드별 검증",
+      "headline": "의미·구조·규격·렌더링 실패는 서로 다른 수단으로 검증한다.",
+      "source_claim_ids": [
+        "c22",
+        "c23",
+        "c24",
+        "c25"
+      ],
+      "blocks": [],
+      "panels": [],
+      "columns": [
+        "실패 모드",
+        "문제 신호",
+        "검증 수단"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "의미",
+            "없는 수치·왜곡",
+            "원문 대조"
+          ],
+          "source_claim_ids": [
+            "c22"
+          ]
+        },
+        {
+          "cells": [
+            "구조",
+            "목적별 구조 실패",
+            "목적을 아는 사람의 판단"
+          ],
+          "source_claim_ids": [
+            "c23"
+          ]
+        },
+        {
+          "cells": [
+            "규격",
+            "폰트·색상 위반",
+            "결정론 코드 검사"
+          ],
+          "source_claim_ids": [
+            "c24"
+          ]
+        },
+        {
+          "cells": [
+            "렌더링",
+            "넘침·겹침",
+            "렌더 후 이미지 검사"
+          ],
+          "source_claim_ids": [
+            "c25"
+          ]
+        }
+      ],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": []
+    },
+    {
+      "id": "s7",
+      "storyline_unit_id": "u7",
+      "order": 7,
+      "component": "Statement",
+      "eyebrow": "산출물과 스키마",
+      "headline": "파이프라인은 파일이 아닌 슬라이드별 JSON을 산출한다.",
+      "source_claim_ids": [
+        "c28"
+      ],
+      "blocks": [
+        {
+          "label": "",
+          "text": "분량과 항목 수 제약은 JSON 스키마에서 검사하고 렌더러는 이를 표현한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c28"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": []
+    },
+    {
+      "id": "s8",
+      "storyline_unit_id": "u8",
+      "order": 8,
+      "component": "ThreeUp",
+      "eyebrow": "HTML 중간 표현",
+      "headline": "HTML은 측정·규격 강제·안정적인 모델 처리를 지원한다.",
+      "source_claim_ids": [
+        "c29"
+      ],
+      "blocks": [
+        {
+          "label": "측정",
+          "text": "Headless 환경에서 크기를 잰다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c29"
+          ]
+        },
+        {
+          "label": "규격",
+          "text": "CSS 토큰으로 디자인을 강제한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c29"
+          ]
+        },
+        {
+          "label": "처리",
+          "text": "OOXML보다 안정적으로 다룬다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c29"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": []
+    },
+    {
+      "id": "s9",
+      "storyline_unit_id": "u9",
+      "order": 9,
+      "component": "StepFlow",
+      "eyebrow": "구조화 인터페이스",
+      "headline": "에이전트 간 인터페이스는 구조화된 출력이어야 한다.",
+      "source_claim_ids": [
+        "c31",
+        "c33",
+        "c34",
+        "c35"
+      ],
+      "blocks": [
+        {
+          "label": "문서 파서",
+          "text": "주장·근거·수치 위치를 구조화한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c33"
+          ]
+        },
+        {
+          "label": "스토리라인",
+          "text": "논점을 슬라이드 흐름으로 바꾼다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c34"
+          ]
+        },
+        {
+          "label": "콘텐츠",
+          "text": "승인된 흐름을 구조화 필드로 쓴다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c35"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": [
+        {
+          "text": "문서 파서는 인용 위치가 없는 요소를 폐기한다.",
+          "source_claim_ids": [
+            "c33"
+          ]
+        },
+        {
+          "text": "스토리라인이 만든 슬라이드 구성과 one-liner, 레이아웃은 사람이 확인한다.",
+          "source_claim_ids": [
+            "c34"
+          ]
+        },
+        {
+          "text": "콘텐츠가 허용된 분량이나 항목 수를 넘으면 스키마 단계에서 실패한다.",
+          "source_claim_ids": [
+            "c35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "storyline_unit_id": "u10",
+      "order": 10,
+      "component": "BulletList",
+      "eyebrow": "렌더링과 검증 원칙",
+      "headline": "규격은 프롬프트가 아닌 도구가 강제한다.",
+      "source_claim_ids": [
+        "c36",
+        "c37",
+        "c39"
+      ],
+      "blocks": [
+        {
+          "label": "렌더링",
+          "text": "구조화 필드를 HTML로 표현한다.",
+          "detail": "오류가 나면 해당 장을 재생성한다.",
+          "source_claim_ids": [
+            "c36"
+          ]
+        },
+        {
+          "label": "검증",
+          "text": "원문과 HTML을 대조해 이슈를 찾는다.",
+          "detail": "이슈가 있는 장을 다시 생성한다.",
+          "source_claim_ids": [
+            "c37"
+          ]
+        },
+        {
+          "label": "규격 강제",
+          "text": "프롬프트가 아닌 도구가 규격을 강제한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c39"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": []
+    },
+    {
+      "id": "s11",
+      "storyline_unit_id": "u11",
+      "order": 11,
+      "component": "Statement",
+      "eyebrow": "외부 소통으로의 확장",
+      "headline": "내부 소통 중심의 보조장치는 추후 외부 자료 제작으로 확장할 수 있다.",
+      "source_claim_ids": [
+        "c41",
+        "c42"
+      ],
+      "blocks": [
+        {
+          "label": "",
+          "text": "고객 행동 추적을 더하면 자료 개선안을 만들고 Output KPI에 Conversion Rate을 추가할 수 있다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c42"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": [
+        {
+          "text": "자료는 소통 보조장치이며, 현재는 내부 소통에 집중하지만 추후 세일즈텍을 위한 외부 소통 자료도 지원할 수 있다.",
+          "source_claim_ids": [
+            "c41"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "storyline_unit_id": "u12",
+      "order": 12,
+      "component": "ThreeUp",
+      "eyebrow": "역할과 책임",
+      "headline": "이재호·장소영이 각 분야를 리드하고 정민교는 대장을 맡는다.",
+      "source_claim_ids": [
+        "c44"
+      ],
+      "blocks": [
+        {
+          "label": "이재호",
+          "text": "Prompt Engineering을 리드한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c44"
+          ]
+        },
+        {
+          "label": "장소영",
+          "text": "Architecture를 리드한다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c44"
+          ]
+        },
+        {
+          "label": "정민교",
+          "text": "대장을 맡는다.",
+          "detail": null,
+          "source_claim_ids": [
+            "c44"
+          ]
+        }
+      ],
+      "panels": [],
+      "columns": [],
+      "rows": [],
+      "edges": [],
+      "big_number": null,
+      "takeaway": null,
+      "speaker_notes": []
+    }
+  ],
+  "review_status": "revise",
+  "review_issues": []
+}

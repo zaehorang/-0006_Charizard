@@ -16,7 +16,8 @@ export function FlowDiagram({
   headline,
   nodes,
   edges,
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: FlowDiagramProps) {
   assertTextWidth("FlowDiagram", "headline", headline, 80);
   assertCount("FlowDiagram", "nodes", nodes.length, 3, 5);
@@ -42,6 +43,7 @@ export function FlowDiagram({
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body flow">
         <div

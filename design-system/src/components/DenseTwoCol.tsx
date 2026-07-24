@@ -13,7 +13,8 @@ export function DenseTwoCol({
   headline,
   left,
   right,
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: DenseTwoColProps) {
   assertTextWidth("DenseTwoCol", "headline", headline, 80);
   assertTextWidth("DenseTwoCol", "left.title", left.title, 36);
@@ -32,6 +33,7 @@ export function DenseTwoCol({
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body dense-two-col">
         {[left, right].map((panel) => (

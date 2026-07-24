@@ -13,7 +13,8 @@ export function CompareTwoCol({
   headline,
   left,
   right,
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: CompareTwoColProps) {
   assertTextWidth("CompareTwoCol", "headline", headline, 80);
   assertTextWidth("CompareTwoCol", "left.title", left.title, 32);
@@ -30,6 +31,7 @@ export function CompareTwoCol({
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body compare">
         {[left, right].map((panel) => (

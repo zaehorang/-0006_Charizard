@@ -17,6 +17,7 @@ export interface BaseSlideProps {
   eyebrow?: string;
   headline: string;
   speakerNotes?: SpeakerNote[];
+  takeaway?: TextItem;
 }
 
 export interface TextItem {

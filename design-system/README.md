@@ -19,6 +19,15 @@ npm run dev
 
 갤러리는 catalog의 모든 example을 렌더링합니다.
 
+구조화된 `ReviewedDeck` JSON을 정적 HTML과 발표자 노트로 렌더링할 수 있습니다.
+
+```bash
+npm run render:deck -- ../schemas/fixtures/reviewed-deck.valid.json /tmp/charizard-deck
+npm run qa:deck -- /tmp/charizard-deck/index.html /tmp/charizard-deck/render-report.json
+```
+
+입력 계약은 `../schemas/presentation-pipeline.schema.json`이며, LLM이 HTML을 직접 작성하지 않습니다.
+
 ## 검증
 
 ```bash

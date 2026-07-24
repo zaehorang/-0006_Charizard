@@ -8,7 +8,7 @@ export interface StepFlowProps extends BaseSlideProps {
   steps: FeatureItem[];
 }
 
-export function StepFlow({ no, eyebrow, headline, steps, speakerNotes }: StepFlowProps) {
+export function StepFlow({ no, eyebrow, headline, steps, speakerNotes, takeaway }: StepFlowProps) {
   assertTextWidth("StepFlow", "headline", headline, 80);
   assertCount("StepFlow", "steps", steps.length, 3, 5);
   assertTextList("StepFlow", "steps.title", steps.map((step) => step.title), 24);
@@ -21,6 +21,7 @@ export function StepFlow({ no, eyebrow, headline, steps, speakerNotes }: StepFlo
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div
         className="slide__body step-flow"

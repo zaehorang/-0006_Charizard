@@ -11,7 +11,8 @@ export function BulletList({
   eyebrow,
   headline,
   items,
-  speakerNotes
+  speakerNotes,
+  takeaway
 }: BulletListProps) {
   assertTextWidth("BulletList", "headline", headline, 80);
   assertCount("BulletList", "items", items.length, 2, 4);
@@ -25,6 +26,7 @@ export function BulletList({
       eyebrow={eyebrow}
       headline={headline}
       speakerNotes={speakerNotes}
+      takeaway={takeaway}
     >
       <div className="slide__body">
         <ol className="bullet-list">

@@ -9,5 +9,7 @@ crewai[openai]>=1.15,<2.0    # CrewAI + OpenAI LLM 연동
 # Environment Variables
 python-dotenv>=1.0     # .env 파일에서 API Key 로드
 
- # Jupyter Notebook에서 버튼, 슬라이더, 진행률 표시 등 대화형 위젯 제공
-ipywidgets
+# Notebook 승인 UI와 구조화 데이터 계약
+ipywidgets>=8.1
+pydantic>=2.10,<3
+jsonschema>=4.23

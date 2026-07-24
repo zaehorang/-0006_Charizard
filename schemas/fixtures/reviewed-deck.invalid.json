@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "prompt_version": "1.0",
+  "run_id": "invalid-fixture",
+  "approval_sha256": "not-a-hash",
+  "metadata": {
+    "title": "잘못된 덱",
+    "subtitle": "",
+    "presenter": "",
+    "organization": "",
+    "date": "",
+    "thanks_title": "감사합니다"
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "storyline_unit_id": "u1",
+      "order": 1,
+      "component": "BulletList",
+      "eyebrow": "Problem",
+      "headline": "출처가 없는 문구",
+      "source_claim_ids": [],
+      "blocks": [],
+      "speaker_notes": []
+    }
+  ],
+  "review_status": "pass",
+  "review_issues": []
+}
