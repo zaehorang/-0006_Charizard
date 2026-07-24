@@ -1,0 +1,83 @@
+{
+  "source": {
+    "description": "첨부 몽타주에 포함된 좌상단부터 행 우선으로 번호를 매긴 17장",
+    "image_size": "1200x1085",
+    "slide_count": 17
+  },
+  "patterns": [
+    {
+      "id": "p1",
+      "suggested_name": "Cover",
+      "structure": {"title": "상단좌측", "blocks": "1단", "visual": "없음", "visual_position": "전면"},
+      "slide_indices": [1],
+      "frequency": 1,
+      "rarity": "rare",
+      "capacity_observed": {"bullets_max": 0, "bullet_chars_max": 0}
+    },
+    {
+      "id": "p2",
+      "suggested_name": "DenseTwoCol",
+      "structure": {"title": "상단전폭", "blocks": "좌우비대칭", "visual": "도식", "visual_position": "중앙"},
+      "slide_indices": [2, 10, 11, 14, 15],
+      "frequency": 5,
+      "rarity": "common",
+      "capacity_observed": {"bullets_max": 7, "bullet_chars_max": 42}
+    },
+    {
+      "id": "p3",
+      "suggested_name": "ChartFocus",
+      "structure": {"title": "상단좌측", "blocks": "좌우비대칭", "visual": "차트", "visual_position": "좌"},
+      "slide_indices": [3, 5],
+      "frequency": 2,
+      "rarity": "common",
+      "capacity_observed": {"bullets_max": 3, "bullet_chars_max": 38}
+    },
+    {
+      "id": "p4",
+      "suggested_name": "FlowDiagram",
+      "structure": {"title": "상단좌측", "blocks": "1단", "visual": "도식", "visual_position": "중앙"},
+      "slide_indices": [4, 9, 16],
+      "frequency": 3,
+      "rarity": "common",
+      "capacity_observed": {"bullets_max": 5, "bullet_chars_max": 34}
+    },
+    {
+      "id": "p5",
+      "suggested_name": "SectionDivider",
+      "structure": {"title": "상단좌측", "blocks": "1단", "visual": "없음", "visual_position": "배경"},
+      "slide_indices": [6],
+      "frequency": 1,
+      "rarity": "rare",
+      "capacity_observed": {"bullets_max": 2, "bullet_chars_max": 44}
+    },
+    {
+      "id": "p6",
+      "suggested_name": "StepFlow",
+      "structure": {"title": "상단전폭", "blocks": "4분할", "visual": "도식", "visual_position": "중앙"},
+      "slide_indices": [7, 8, 17],
+      "frequency": 3,
+      "rarity": "common",
+      "capacity_observed": {"bullets_max": 4, "bullet_chars_max": 32}
+    },
+    {
+      "id": "p7",
+      "suggested_name": "CompareTwoCol",
+      "structure": {"title": "상단좌측", "blocks": "2단", "visual": "도식", "visual_position": "중앙"},
+      "slide_indices": [12],
+      "frequency": 1,
+      "rarity": "rare",
+      "capacity_observed": {"bullets_max": 4, "bullet_chars_max": 36}
+    },
+    {
+      "id": "p8",
+      "suggested_name": "ThreeUp",
+      "structure": {"title": "상단좌측", "blocks": "4분할", "visual": "도식", "visual_position": "중앙"},
+      "slide_indices": [13],
+      "frequency": 1,
+      "rarity": "rare",
+      "capacity_observed": {"bullets_max": 4, "bullet_chars_max": 30}
+    }
+  ],
+  "coverage": "17장 중 17장이 8개 패턴으로 분류됨",
+  "unclassified_indices": []
+}

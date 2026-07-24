@@ -1,0 +1,325 @@
+{
+  "components": [
+    {
+      "name": "Cover",
+      "category": "layout",
+      "when": "발표 제목과 선택적 부제·발표자 메타데이터를 처음 한 장에 배치할 때",
+      "not_when": "본문 주장이나 근거가 있으면 Statement 또는 BulletList를 쓴다.",
+      "capacity": {"bullets": [0, 0], "width_budget": 64, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 64",
+        "sub": "string, 선택, 폭 예산 100",
+        "meta": "[{label, value}], 최대 3개"
+      },
+      "example": {
+        "no": 1,
+        "headline": "직원 캘리버 평가 시스템",
+        "sub": "핵심 인재를 발견하고 유지하는 방법론",
+        "meta": [
+          {"label": "조직", "value": "People Strategy"},
+          {"label": "일자", "value": "2026.07"}
+        ]
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "SectionDivider",
+      "category": "layout",
+      "when": "앞뒤 논점이 명확히 바뀌며 새 질문이나 장을 시작할 때",
+      "not_when": "본문 근거나 목록이 필요하면 Statement 또는 BulletList를 쓴다.",
+      "capacity": {"bullets": [0, 0], "width_budget": 72, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 72",
+        "sectionNo": "string, 선택",
+        "sub": "string, 선택, 폭 예산 100"
+      },
+      "example": {
+        "no": 2,
+        "sectionNo": "02",
+        "headline": "해결해야 할 질문",
+        "sub": "핵심 인재의 이탈 가능성을 어떻게 낮출 것인가?"
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "Statement",
+      "category": "layout",
+      "when": "한 문장짜리 결론이 있고 보조 설명이 한 개 이하일 때",
+      "not_when": "독립된 근거가 2개 이상이면 BulletList를 쓴다.",
+      "capacity": {"bullets": [0, 1], "width_budget": 80, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "sub": "string, 선택, 폭 예산 120",
+        "emphasis": "headline 안에서 강조할 정확한 부분 문자열, 선택"
+      },
+      "example": {
+        "no": 3,
+        "eyebrow": "PROACTIVE POSITION",
+        "headline": "핵심 인재를 먼저 발견하고 유지합니다",
+        "sub": "평가가 끝난 뒤 대응하는 대신 이탈 위험이 커지기 전에 개입합니다.",
+        "emphasis": "먼저 발견하고 유지"
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "BulletList",
+      "category": "layout",
+      "when": "동일 주장에 속한 독립 근거 또는 조건이 2~4개일 때",
+      "not_when": "순서가 있으면 StepFlow, 두 대상 비교면 CompareTwoCol, 반복 행 데이터면 MatrixTable을 쓴다.",
+      "capacity": {"bullets": [2, 4], "width_budget": 76, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "items": "[{text, detail?, source_ref?, icon?}], 2~4개",
+        "speakerNotes": "[{text, source_ref?}], 선택"
+      },
+      "example": {
+        "no": 4,
+        "eyebrow": "PRECONDITIONS",
+        "headline": "평가 시스템이 필요한 세 가지 이유",
+        "items": [
+          {"text": "핵심 인재는 전체 인력의 일부에 집중되어 있습니다.", "detail": "식별 기준이 없으면 이탈 신호를 늦게 발견합니다.", "source_ref": "report:p2"},
+          {"text": "성과뿐 아니라 잠재력과 대체 가능성을 함께 봐야 합니다.", "source_ref": "report:p3"},
+          {"text": "평가 결과는 보상과 성장 계획으로 이어져야 합니다.", "source_ref": "report:p4"}
+        ]
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "ThreeUp",
+      "category": "layout",
+      "when": "동일 위계의 개념·효과·대상이 정확히 3개이고 각 항목 설명이 짧을 때",
+      "not_when": "항목이 2개면 CompareTwoCol, 순서가 있으면 StepFlow, 긴 설명이면 BulletList를 쓴다.",
+      "capacity": {"bullets": [3, 3], "width_budget": 44, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "items": "[{title, detail, icon?, source_ref?}], 정확히 3개"
+      },
+      "example": {
+        "no": 5,
+        "eyebrow": "OUTCOME",
+        "headline": "평가 결과는 세 가지 행동으로 연결됩니다",
+        "items": [
+          {"title": "유지", "detail": "이탈 위험이 높은 핵심 인재를 선제 관리", "icon": "target", "source_ref": "report:p8"},
+          {"title": "성장", "detail": "역량 격차에 맞는 개발 계획 수립", "icon": "growth", "source_ref": "report:p9"},
+          {"title": "승계", "detail": "핵심 역할의 후임 후보를 지속적으로 확보", "icon": "people", "source_ref": "report:p10"}
+        ]
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "ChartFocus",
+      "category": "layout",
+      "when": "figure에 chart가 정확히 1개 있고 차트 해석 claim이 3개 이하일 때",
+      "not_when": "수치가 단일 값이면 BigNumber. 차트가 2개 이상이면 슬라이드를 나눈다.",
+      "capacity": {"bullets": [0, 3], "width_budget": 60, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "chart": "{type: bar|line|doughnut, x[], series[], unit?}",
+        "bullets": "[{text, source_ref?}], 최대 3개",
+        "caption": "string, 선택"
+      },
+      "example": {
+        "no": 6,
+        "eyebrow": "SITUATION",
+        "headline": "핵심 인재 이탈은 조직 지식의 손실로 이어집니다",
+        "chart": {
+          "type": "doughnut",
+          "x": ["핵심 인재", "기타 인력"],
+          "series": [{"name": "인력 비중", "values": [16, 84]}],
+          "unit": "%"
+        },
+        "bullets": [
+          {"text": "전체 인력 중 핵심 인재 비중은 16%입니다.", "source_ref": "report:p12"},
+          {"text": "이탈 시 채용비보다 암묵지 손실이 더 크게 남습니다.", "source_ref": "report:p13"}
+        ],
+        "caption": "수치는 입력 보고서의 정의와 기준 시점을 함께 표기합니다."
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "BigNumber",
+      "category": "layout",
+      "when": "슬라이드의 핵심이 단일 수치 1개이며 짧은 근거가 2개 이하일 때",
+      "not_when": "시계열이나 범주 비교가 필요하면 ChartFocus를 쓴다.",
+      "capacity": {"bullets": [0, 2], "width_budget": 64, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "value": "string, 폭 예산 14",
+        "label": "string, 폭 예산 56",
+        "items": "[{text, source_ref?}], 최대 2개"
+      },
+      "example": {
+        "no": 7,
+        "eyebrow": "KEY SIGNAL",
+        "headline": "이탈 위험군을 넓게 보지 않습니다",
+        "value": "16%",
+        "label": "전체 인력 중 우선 관찰 대상",
+        "items": [
+          {"text": "직무 희소성과 대체 기간을 함께 반영합니다.", "source_ref": "report:p15"},
+          {"text": "관찰 대상 선정 근거를 평가 기록에 남깁니다.", "source_ref": "report:p16"}
+        ]
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "CompareTwoCol",
+      "category": "layout",
+      "when": "정확히 두 대상을 같은 기준으로 비교하며 양쪽에 항목이 2~4개씩 있을 때",
+      "not_when": "시간 순서가 있으면 StepFlow, 열이 3개 이상이면 MatrixTable을 쓴다.",
+      "capacity": {"bullets": [4, 8], "width_budget": 52, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "left": "{title, items:[{text, source_ref?}]}",
+        "right": "{title, items:[{text, source_ref?}]}"
+      },
+      "example": {
+        "no": 8,
+        "eyebrow": "REWARD",
+        "headline": "평가 결과에 따라 보상 도구를 구분합니다",
+        "left": {
+          "title": "개인 등급 기반",
+          "items": [
+            {"text": "역할과 성과에 맞춘 개별 보상", "source_ref": "report:p18"},
+            {"text": "단기 유지가 필요한 인력에 우선 적용", "source_ref": "report:p19"}
+          ]
+        },
+        "right": {
+          "title": "캘리버 그룹 기반",
+          "items": [
+            {"text": "핵심 인재군에 공통 성장 기회 제공", "source_ref": "report:p20"},
+            {"text": "장기 승계 후보의 이동 경로를 설계", "source_ref": "report:p21"}
+          ]
+        }
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "MatrixTable",
+      "category": "layout",
+      "when": "같은 속성을 공유하는 행이 3개 이상이고 비교할 열이 2~5개일 때",
+      "not_when": "행이 2개뿐이면 CompareTwoCol, 셀에 긴 문단이 필요하면 DenseTwoCol로 나눈다.",
+      "capacity": {"rows": [3, 6], "columns": [2, 5], "width_budget": 34, "source": "supplementary"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "columns": "string[], 2~5개",
+        "rows": "[{cells:string[], source_ref?}], 3~6개"
+      },
+      "example": {
+        "no": 9,
+        "eyebrow": "CRITERIA",
+        "headline": "위원회는 동일한 기준으로 후보를 검토합니다",
+        "columns": ["기준", "관찰 질문", "판정"],
+        "rows": [
+          {"cells": ["성과", "반복 가능한 결과인가", "최근 근거 확인"], "source_ref": "report:p23"},
+          {"cells": ["잠재력", "더 큰 역할을 맡을 수 있는가", "성장 속도 확인"], "source_ref": "report:p24"},
+          {"cells": ["희소성", "대체에 시간이 얼마나 필요한가", "직무 위험 확인"], "source_ref": "report:p25"},
+          {"cells": ["이탈 신호", "유지 개입이 필요한가", "행동 계획 수립"], "source_ref": "report:p26"}
+        ]
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "DenseTwoCol",
+      "category": "layout",
+      "when": "서로 연관된 두 정보 묶음이 있고 각 묶음에 2~4개의 긴 근거가 있을 때",
+      "not_when": "양쪽이 같은 기준의 대조면 CompareTwoCol, 짧은 항목 3개면 ThreeUp을 쓴다.",
+      "capacity": {"bullets": [4, 8], "width_budget": 68, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "left": "{title, items:[{text, detail?, source_ref?}]}",
+        "right": "{title, items:[{text, detail?, source_ref?}]}"
+      },
+      "example": {
+        "no": 10,
+        "eyebrow": "QUESTIONNAIRE",
+        "headline": "사전 설문과 위원회 검토의 역할을 분리합니다",
+        "left": {
+          "title": "사전 설문",
+          "items": [
+            {"text": "리더가 후보와 근거를 먼저 제출합니다.", "detail": "평가 시작 전에 누락을 확인합니다.", "source_ref": "report:p28"},
+            {"text": "성과·잠재력·희소성 질문을 같은 순서로 답합니다.", "source_ref": "report:p29"}
+          ]
+        },
+        "right": {
+          "title": "위원회 검토",
+          "items": [
+            {"text": "근거가 약한 응답은 추가 확인 대상으로 돌립니다.", "source_ref": "report:p30"},
+            {"text": "조직 간 평가 기준의 차이를 토론 기록으로 남깁니다.", "source_ref": "report:p31"}
+          ]
+        }
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "FlowDiagram",
+      "category": "layout",
+      "when": "relations에 causes·depends_on·leads_to가 있고 연결된 노드가 3~5개일 때",
+      "not_when": "노드가 2개면 CompareTwoCol, 연결이 단순한 시간 순서면 StepFlow를 쓴다.",
+      "capacity": {"nodes": [3, 5], "edges": [2, 6], "width_budget": 32, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "nodes": "[{id, title, detail?, icon?, source_ref?}], 3~5개",
+        "edges": "[{from, to, label?}], 2~6개"
+      },
+      "example": {
+        "no": 11,
+        "eyebrow": "ROLE IN THE SYSTEM",
+        "headline": "평가 결과가 유지 행동으로 이어지는 구조",
+        "nodes": [
+          {"id": "leader", "title": "리더 추천", "detail": "후보와 근거 제출", "icon": "document", "source_ref": "report:p33"},
+          {"id": "committee", "title": "위원회 검토", "detail": "기준 차이 조정", "icon": "people", "source_ref": "report:p34"},
+          {"id": "plan", "title": "행동 계획", "detail": "보상·성장·승계", "icon": "target", "source_ref": "report:p35"},
+          {"id": "retention", "title": "핵심 인재 유지", "detail": "책임자와 기한 확인", "icon": "shield", "source_ref": "report:p36"}
+        ],
+        "edges": [
+          {"from": "leader", "to": "committee"},
+          {"from": "committee", "to": "plan"},
+          {"from": "plan", "to": "retention"}
+        ]
+      },
+      "overflow_behavior": "error"
+    },
+    {
+      "name": "StepFlow",
+      "category": "layout",
+      "when": "순서가 고정된 절차가 3~5단계이고 각 단계의 설명이 한두 문장일 때",
+      "not_when": "분기나 역방향 관계가 있으면 FlowDiagram, 단계가 2개면 CompareTwoCol을 쓴다.",
+      "capacity": {"steps": [3, 5], "width_budget": 38, "source": "observed"},
+      "props": {
+        "headline": "string, 폭 예산 80",
+        "steps": "[{title, detail, icon?, source_ref?}], 3~5개"
+      },
+      "example": {
+        "no": 12,
+        "eyebrow": "PROCESS",
+        "headline": "캘리버 평가는 네 단계로 진행됩니다",
+        "steps": [
+          {"title": "후보 관찰", "detail": "리더가 성과와 행동 근거를 모읍니다.", "icon": "search", "source_ref": "report:p38"},
+          {"title": "설문 제출", "detail": "동일 질문으로 후보를 사전 평가합니다.", "icon": "document", "source_ref": "report:p39"},
+          {"title": "위원회 검토", "detail": "부서 간 기준 차이와 근거를 확인합니다.", "icon": "people", "source_ref": "report:p40"},
+          {"title": "행동 확정", "detail": "보상·성장·승계 계획과 담당을 정합니다.", "icon": "spark", "source_ref": "report:p41"}
+        ]
+      },
+      "overflow_behavior": "error"
+    }
+  ],
+  "selection_priority": [
+    "MatrixTable",
+    "FlowDiagram",
+    "StepFlow",
+    "ChartFocus",
+    "BigNumber",
+    "CompareTwoCol",
+    "ThreeUp",
+    "DenseTwoCol",
+    "BulletList",
+    "Statement",
+    "SectionDivider",
+    "Cover"
+  ],
+  "gaps": [
+    "FourUp은 별도 컴포넌트로 만들지 않고 순서가 있으면 StepFlow, 동급 항목이면 두 장의 ThreeUp으로 분할한다.",
+    "ImageWithText는 전용 이미지 자산이 제공되지 않아 DenseTwoCol의 visual 슬롯 없이 제외했다.",
+    "Timeline은 현재 관측 자료에서 독립 패턴으로 확인되지 않아 StepFlow로 처리한다."
+  ]
+}

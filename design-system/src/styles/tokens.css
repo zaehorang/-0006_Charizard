@@ -1,0 +1,54 @@
+:root {
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --color-brand: #ef2822;
+  --color-accent: #f28b87;
+  --color-text-primary: #242424;
+  --color-text-secondary: #747474;
+  --color-text-inverse: #ffffff;
+  --color-bg-slide: #ffffff;
+  --color-bg-panel: #f6f6f6;
+  --color-bg-gallery: #b2b2b2;
+  --color-line: #e8e8e8;
+  --color-chart-2: #f28b87;
+  --color-chart-3: #242424;
+  --color-chart-4: #8c8c8c;
+  --color-chart-5: #e8e8e8;
+
+  --font-head: "Arial Narrow", "Roboto Condensed", "Noto Sans KR", sans-serif;
+  --font-body: "Noto Sans KR", Arial, sans-serif;
+  --font-num: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  --font-headline: 40px;
+  --font-sub: 24px;
+  --font-body-size: 18px;
+  --font-caption: 14px;
+  --font-small: 12px;
+  --font-bignum: 96px;
+  --font-stepnum: 60px;
+  --weight-head: 700;
+  --weight-body: 400;
+  --weight-emphasis: 600;
+  --line-head: 1.2;
+  --line-body: 1.55;
+
+  --space-slide-padding: 64px;
+  --space-gap: 24px;
+  --space-block-gap: 40px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 52px;
+
+  --line-thin: 1px;
+  --line-medium: 2px;
+  --line-rail: 10px;
+  --radius-sm: 4px;
+  --radius-round: 999px;
+  --icon-size: 48px;
+  --card-min-height: 300px;
+  --chart-height: 390px;
+  --big-number-size: 330px;
+  --preview-scale: 0.52;
+  --shadow-slide: 0 12px 30px rgb(36 36 36 / 18%);
+}
